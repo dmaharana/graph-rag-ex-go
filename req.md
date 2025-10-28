@@ -1,0 +1,10 @@
+- I am looking to build a graph based RAG application
+- Tech stack
+    - backend will be done in golang
+    - use golang file based package to 
+        - store & retrieve graph data using file based standalone database system
+        - store & retrieve embedding data using file based standalone database system
+    - use OpenAI complaint LLM service (like Ollama or Claude) to create embeddings and chat responses
+- data extraction
+    - I will have data in various forms like PDF, MS Word, MS Excel, image
+        - so I will need a light open source solution to extract information from these data sources, that could run without any external dependencies
