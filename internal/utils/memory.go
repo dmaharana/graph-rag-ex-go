@@ -32,6 +32,17 @@ func NewMemoryManager(maxMemory int64) *MemoryManager {
 		cleanupStop:   make(chan struct{}),
 	}
 
+	// Initialize metrics with current memory stats
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	mm.metrics = MemoryMetrics{
+		TotalAllocated: 0,
+		CurrentUsage:   int64(m.Alloc),
+		PeakUsage:      int64(m.Alloc),
+		GCCount:        m.NumGC,
+		LastGCTime:     time.Now(),
+	}
+
 	// Start periodic cleanup
 	mm.cleanupTicker = time.NewTicker(30 * time.Second)
 	go mm.cleanupWorker()
@@ -86,6 +97,7 @@ func (mm *MemoryManager) RegisterAllocation(size int64) error {
 		mm.metrics.PeakUsage = mm.currentMemory
 	}
 	mm.metrics.TotalAllocated += size
+	mm.metrics.CurrentUsage = mm.currentMemory
 
 	return nil
 }
@@ -99,6 +111,7 @@ func (mm *MemoryManager) RegisterDeallocation(size int64) {
 	if mm.currentMemory < 0 {
 		mm.currentMemory = 0
 	}
+	mm.metrics.CurrentUsage = mm.currentMemory
 }
 
 // GetMetrics returns current memory metrics

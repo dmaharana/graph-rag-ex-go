@@ -326,9 +326,6 @@ func (bw *BufferedWriter) Close() error {
 	if err := bw.Flush(); err != nil {
 		return err
 	}
-	if closer, ok := bw.writer.Writer.(io.Closer); ok {
-		return closer.Close()
-	}
 	return nil
 }
 

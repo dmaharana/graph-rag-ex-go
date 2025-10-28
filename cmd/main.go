@@ -42,13 +42,8 @@ func main() {
 	}
 	defer repoFactory.Close()
 
-	// Initialize services with memory tracking
-	docRepo := repoFactory.Documents()
-	chunkRepo := repoFactory.Chunks()
-	graphRepo := repoFactory.Graph()
-
 	// Start memory monitoring goroutine
-	go monitorMemoryUsage(memoryManager, cfg.Server.MetricsInterval)
+	go monitorMemoryUsage(memoryManager, time.Duration(cfg.Server.MetricsInterval)*time.Second)
 
 	// Create context with cancellation
 	ctx, cancel := context.WithCancel(context.Background())
